@@ -52,7 +52,7 @@ export default function SettingsPage() {
     finally { setSaving(false); }
   }
 
-  function toggle<T extends string>(key: T, current: Record<T, boolean>, setter: (value: Record<T, boolean>) => void) {
+  function toggle<T extends Record<string, boolean>>(key: keyof T, current: T, setter: (value: T) => void) {
     setter({ ...current, [key]: !current[key] });
   }
 
